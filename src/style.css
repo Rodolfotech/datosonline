@@ -339,7 +339,7 @@ site-navbar {
   bottom: 0;
   left: 0;
   z-index: 60;
-  width: min(20rem, 85vw);
+  width: 100%;
   padding: 1rem var(--page-gutter);
   overflow-y: auto;
   border-right: 1px solid var(--gray-2);
@@ -383,7 +383,16 @@ site-navbar {
   transition: background-color 0.15s, color 0.15s;
 }
 
-.pill:hover {
+/* Selección de categorías: en modo claro, azul marino; en modo oscuro, naranjo (ver más abajo).
+   El hover solo aplica en dispositivos con puntero, para que no quede pegado tras tocar. */
+@media (hover: hover) {
+  .pill:hover {
+    background-color: var(--navy);
+    color: var(--paper);
+  }
+}
+
+.pill:active {
   background-color: var(--navy);
   color: var(--paper);
 }
@@ -391,6 +400,12 @@ site-navbar {
 /* Categoría activa */
 .pill[aria-current="page"] {
   background-color: var(--accent);
+  color: var(--paper);
+}
+
+/* En el menú móvil, la opción tocada se marca en azul marino en modo claro. */
+.navbar__mobile .pill[aria-current="page"] {
+  background-color: var(--navy);
   color: var(--paper);
 }
 
@@ -1659,9 +1674,21 @@ html[data-theme="dark"] .navbar .pill {
   color: #c9d1e3;
 }
 
-html[data-theme="dark"] .navbar .pill:hover {
-  background-color: #0b1736;
-  color: #ffffff;
+@media (hover: hover) {
+  html[data-theme="dark"] .navbar .pill:hover {
+    background-color: var(--accent);
+    color: var(--paper);
+  }
+}
+
+html[data-theme="dark"] .navbar .pill:active {
+  background-color: var(--accent);
+  color: var(--paper);
+}
+
+html[data-theme="dark"] .navbar__mobile .pill[aria-current="page"] {
+  background-color: var(--accent);
+  color: var(--paper);
 }
 
 html[data-theme="dark"] .navbar .icon-button {
