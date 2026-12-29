@@ -38,12 +38,23 @@ class SiteNavbar extends HTMLElement {
   }
 
   handleClick = (event) => {
+    const link = event.target.closest("a.pill");
+    if (link) this.markActiveLink(link);
     const toggle = event.target.closest("[data-menu-toggle]");
     if (!toggle) return;
     const wasOpen = toggle.getAttribute("aria-expanded") === "true";
     this.closeMenus();
     if (!wasOpen) this.setMenuOpen(toggle, true);
   };
+
+  // El naranjo sigue a la última categoría elegida, no solo a la de la página cargada.
+  markActiveLink(link) {
+    for (const other of this.querySelectorAll("a.pill")) {
+      if (other === link) continue;
+      other.removeAttribute("aria-current");
+    }
+    link.setAttribute("aria-current", "page");
+  }
 
   handleOutsideClick = (event) => {
     if (!this.contains(event.target)) this.closeMenus();
@@ -101,7 +112,7 @@ class SiteNavbar extends HTMLElement {
         </div>
         <nav id="navbar-mobile-menu" hidden aria-label="Categorías" class="navbar__mobile">
           <ul class="navbar__mobile-list">
-            ${allCategories.map((category) => categoryLink(category, activeSlug)).join("")}
+            ${allCategories.map((category) => categoryLink(category, null)).join("")}
             <li><a href="./guias/" class="pill">Guías</a></li>
           </ul>
         </nav>
