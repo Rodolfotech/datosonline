@@ -447,7 +447,9 @@ export const products = [
         "label": "128 GB",
         "url": "https://meli.la/1gdAMeA"
       }
-    ]
+    ],
+    "available": false,
+    "ribbon": "diagonal"
   },
   {
     "code": "A-01",
