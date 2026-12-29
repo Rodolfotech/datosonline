@@ -302,7 +302,9 @@ export const products = [
         "label": "256 GB",
         "url": "https://meli.la/2hPyiVw"
       }
-    ]
+    ],
+    "available": false,
+    "ribbon": "diagonal"
   },
   {
     "code": "A-10",
