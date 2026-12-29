@@ -222,7 +222,9 @@ export const products = [
       "img/a-15/3-4o5c5p.webp",
       "img/a-15/4-4p0l65.webp"
     ],
-    "url": "https://meli.la/1cupjY1"
+    "url": "https://meli.la/1cupjY1",
+    "available": false,
+    "ribbon": "diagonal"
   },
   {
     "code": "A-14",
