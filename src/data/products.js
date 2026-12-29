@@ -565,6 +565,8 @@ export const products = [
       "img/do-007/dormitorio.webp",
       "img/do-007/funda-textura.webp"
     ],
-    "url": "https://meli.la/2VxPqC7"
+    "url": "https://meli.la/2VxPqC7",
+    "available": false,
+    "ribbon": "diagonal"
   }
 ];
